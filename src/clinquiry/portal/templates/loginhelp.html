@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Login help</h1>
+<div class="card">
+<p>Accounts are created by a Clinquiry administrator with the <code>clinquiry create-user</code> command. After five failed
+attempts an account is locked for 15 minutes. Sessions end after 30 minutes of inactivity or 8 hours.</p>
+<p><a href="{{ url_for('login') }}">Back to log in</a></p>
+</div>
+{% endblock %}

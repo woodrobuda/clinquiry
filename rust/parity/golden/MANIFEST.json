@@ -1,0 +1,8 @@
+{
+  "source_commit": "3fc18c3ff026d8d8ca74a9dc9151c37e30b1828d",
+  "python_paths": [
+    "src",
+    "tests"
+  ],
+  "synthetic_only": true
+}

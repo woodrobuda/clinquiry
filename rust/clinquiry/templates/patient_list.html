@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if show_filter %}
+<form method="get" class="filters">
+  <div><label for="last_name">Last name starts with</label><input id="last_name" name="last_name" type="search" value="{{ filter_value }}" maxlength="50"></div>
+  <button type="submit">Filter</button>
+</form>
+{% endif %}
+{% include "_patients_table.html" %}
+{% endblock %}

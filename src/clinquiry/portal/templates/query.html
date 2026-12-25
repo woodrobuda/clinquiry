@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Find a patient</h1>
+<form method="get" class="filters card">
+  <div><label for="first_name">First name</label><input id="first_name" name="first_name" type="search" value="{{ first }}" maxlength="50"></div>
+  <div><label for="last_name">Last name</label><input id="last_name" name="last_name" type="search" value="{{ last }}" maxlength="50"></div>
+  <button type="submit">Search</button>
+</form>
+{% if results is not none %}{% set patients = results %}{% include "_patients_table.html" %}{% endif %}
+{% endblock %}

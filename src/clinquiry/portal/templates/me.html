@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Signed-in provider</h1>
+<div class="card"><dl><dt>User name</dt><dd>{{ me.username }}</dd><dt>Name</dt><dd>{{ me.display_name }}</dd><dt>Role</dt><dd>{{ me.role }}</dd></dl></div>
+{% endblock %}

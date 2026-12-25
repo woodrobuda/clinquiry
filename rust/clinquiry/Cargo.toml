@@ -1,0 +1,49 @@
+# Copyright 2026 Roy Woods
+[package]
+name = "clinquiry"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "Clinquiry physician information exchange API and Clinquiry Portal provider portal (research, non-clinical use only)"
+authors = ["Roy Woods"]
+publish = false
+
+[features]
+default = []
+ai = ["dep:reqwest"]
+
+[dependencies]
+axum = { version = "0.7.9", features = ["macros", "multipart"] }
+base64 = "0.22"
+time = { version = "0.3", features = ["formatting", "parsing", "macros"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+hex = "0.4"
+hmac = "0.12"
+minijinja = { version = "2.5", features = ["loader"] }
+rand = "0.8"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"], optional = true }
+scrypt = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite"] }
+subtle = "2.6"
+thiserror = "1"
+tokio = { version = "1.42", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["limit", "set-header", "trace"] }
+url = "2"
+urlencoding = "2"
+http-body-util = "0.1"
+
+[dev-dependencies]
+http-body-util = "0.1"
+hyper = "1"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[[bin]]
+name = "clinquiry"
+path = "src/main.rs"

@@ -1,0 +1,180 @@
+{
+  "admin_search": [
+    {
+      "address": "",
+      "adverse_reactions": "",
+      "birth_date": null,
+      "caution_bits": 0,
+      "city": "",
+      "first_name": "Avery",
+      "language": "",
+      "last_name": "Example",
+      "middle_name": "",
+      "mrn": "T-1",
+      "patient_id": 1,
+      "phone": "",
+      "postal_code": "",
+      "sex": "",
+      "state": "",
+      "suffix": ""
+    },
+    {
+      "address": "",
+      "adverse_reactions": "",
+      "birth_date": null,
+      "caution_bits": 0,
+      "city": "",
+      "first_name": "Blake",
+      "language": "",
+      "last_name": "Sample",
+      "middle_name": "",
+      "mrn": "T-2",
+      "patient_id": 2,
+      "phone": "",
+      "postal_code": "",
+      "sex": "",
+      "state": "",
+      "suffix": ""
+    }
+  ],
+  "appointmentlist": [
+    {
+      "appointment_id": 1,
+      "appointment_type": "",
+      "department": "",
+      "first_name": "Avery",
+      "last_name": "Example",
+      "patient_id": 1,
+      "provider": "",
+      "provider_user_id": 2,
+      "starts_at": "2026-12-03T09:00:00+00:00",
+      "status": "scheduled",
+      "summary": "Synthetic visit"
+    }
+  ],
+  "avaiblelist": [
+    {
+      "address": "",
+      "adverse_reactions": "",
+      "birth_date": null,
+      "caution_bits": 0,
+      "city": "",
+      "first_name": "Avery",
+      "language": "",
+      "last_name": "Example",
+      "middle_name": "",
+      "mrn": "T-1",
+      "patient_id": 1,
+      "phone": "",
+      "postal_code": "",
+      "sex": "",
+      "state": "",
+      "suffix": ""
+    }
+  ],
+  "filteredlist": [
+    {
+      "address": "",
+      "adverse_reactions": "",
+      "birth_date": null,
+      "caution_bits": 0,
+      "city": "",
+      "first_name": "Avery",
+      "language": "",
+      "last_name": "Example",
+      "middle_name": "",
+      "mrn": "T-1",
+      "patient_id": 1,
+      "phone": "",
+      "postal_code": "",
+      "sex": "",
+      "state": "",
+      "suffix": ""
+    }
+  ],
+  "get_patient_info": {
+    "patient": {
+      "first_name": "Avery",
+      "last_name": "Example",
+      "mrn": "T-1",
+      "patient_id": 1
+    },
+    "records": [
+      {
+        "occurred_at": "2026-02-01T09:20:00+00:00",
+        "patient_id": 1,
+        "payload": {
+          "result": "synthetic"
+        },
+        "record_id": 1,
+        "record_type": "lab",
+        "title": "Synthetic panel"
+      }
+    ]
+  },
+  "get_patient_name": {
+    "first_name": "Avery",
+    "last_name": "Example",
+    "mrn": "T-1",
+    "patient_id": 1
+  },
+  "get_user_name": {
+    "display_name": "Provider One",
+    "role": "provider",
+    "user_id": 2,
+    "username": "prov1"
+  },
+  "getdemographics": {
+    "address": "",
+    "adverse_reactions": "",
+    "birth_date": null,
+    "caution_bits": 0,
+    "city": "",
+    "first_name": "Avery",
+    "language": "",
+    "last_name": "Example",
+    "middle_name": "",
+    "mrn": "T-1",
+    "patient_id": 1,
+    "phone": "",
+    "postal_code": "",
+    "sex": "",
+    "state": "",
+    "suffix": ""
+  },
+  "idor_hidden": true,
+  "prov_search": [
+    {
+      "address": "",
+      "adverse_reactions": "",
+      "birth_date": null,
+      "caution_bits": 0,
+      "city": "",
+      "first_name": "Avery",
+      "language": "",
+      "last_name": "Example",
+      "middle_name": "",
+      "mrn": "T-1",
+      "patient_id": 1,
+      "phone": "",
+      "postal_code": "",
+      "sex": "",
+      "state": "",
+      "suffix": ""
+    }
+  ],
+  "records": [
+    {
+      "occurred_at": "2026-02-01T09:20:00+00:00",
+      "patient_id": 1,
+      "payload": {
+        "result": "synthetic"
+      },
+      "record_id": 1,
+      "record_type": "lab",
+      "title": "Synthetic panel"
+    }
+  ],
+  "scrypt_bad": false,
+  "scrypt_ok": true
+}

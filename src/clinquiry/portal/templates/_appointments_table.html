@@ -1,0 +1,16 @@
+{% if appointments %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Starts</th><th scope="col">Patient</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Remarks</th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.starts_at }}</td>
+      <td><a href="{{ url_for('patient', patient_id=a.patient_id, tab='demographics') }}">{{ a.last_name }}, {{ a.first_name }}</a></td>
+      <td>{{ a.appointment_type }}</td><td><span class="pill">{{ a.status }}</span></td><td>{{ a.summary }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="card muted">No appointments.</p>{% endif %}

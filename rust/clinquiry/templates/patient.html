@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ patient.last_name }}, {{ patient.first_name }} <small>{{ patient.mrn }}</small></h1>
+<nav class="tabs" aria-label="Record categories">
+{% for t in tabs %}
+  <a href="/patient/{{ patient.patient_id }}/{{ t }}"{% if t == tab %} aria-current="page"{% endif %}>{{ t|replace('_', ' ')|title }}</a>
+{% endfor %}
+</nav>
+{% if demographics %}
+<div class="card">
+<dl>
+  <dt>Name</dt><dd>{{ demographics.first_name }} {{ demographics.middle_name }} {{ demographics.last_name }} {{ demographics.suffix }}</dd>
+  <dt>Birth date</dt><dd>{{ demographics.birth_date or '' }}</dd>
+  <dt>Sex</dt><dd>{{ demographics.sex }}</dd>
+  <dt>Language</dt><dd>{{ demographics.language }}</dd>
+  <dt>Address</dt><dd>{{ demographics.address }}, {{ demographics.city }} {{ demographics.state }} {{ demographics.postal_code }}</dd>
+  <dt>Phone</dt><dd>{{ demographics.phone }}</dd>
+  <dt>Caution flags</dt><dd>{{ demographics.caution_bits }}</dd>
+  <dt>Adverse reactions</dt><dd>{{ demographics.adverse_reactions }}</dd>
+</dl>
+</div>
+{% else %}
+  {% if records %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Title</th><th scope="col">Details</th></tr></thead>
+    <tbody>
+    {% for r in records %}
+      <tr><td>{{ r.occurred_at or '' }}</td><td><span class="pill">{{ r.record_type }}</span></td><td>{{ r.title }}</td>
+          <td>{% for k, v in r.payload|items %}<span class="kv">{{ k }}: {{ v }}</span> {% endfor %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}<p class="card muted">No records in this category.</p>{% endif %}
+{% endif %}
+{% endblock %}

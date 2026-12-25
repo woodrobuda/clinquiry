@@ -1,0 +1,4 @@
+# Copyright 2026 Roy Woods
+[workspace]
+members = ["clinquiry"]
+resolver = "2"

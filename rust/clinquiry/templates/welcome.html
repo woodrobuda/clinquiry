@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ me.display_name or me.username }}</h1>
+<div class="card">
+<p>You are signed in. Every patient record you open is recorded in the audit log under your user name.</p>
+<p><a class="button" href="/">Continue</a></p>
+</div>
+{% endblock %}

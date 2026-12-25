@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<h1>Problem</h1><div class="card"><p role="alert">{{ message }}</p>{% if g.user %}<p><a href="{{ url_for('main') }}">Back to home</a></p>{% endif %}</div>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ me.display_name or me.username }}</h1>
+<section aria-labelledby="today-h">
+  <h2 id="today-h">Today's appointments ({{ today }})</h2>
+  {% include "_appointments_table.html" %}
+</section>
+<section aria-labelledby="avail-h">
+  <h2 id="avail-h">Available patients</h2>
+  {% include "_patients_table.html" %}
+</section>
+{% endblock %}

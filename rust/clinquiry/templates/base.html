@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Clinquiry Portal provider portal{% endblock %} · Clinquiry</title>
+  <link rel="stylesheet" href="/static/portal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <p class="brand">Clinquiry provider portal</p>
+  {% if user %}
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/"{% if endpoint == 'main' %} aria-current="page"{% endif %}>Home</a></li>
+      <li><a href="/patients/available"{% if endpoint == 'available' %} aria-current="page"{% endif %}>Available patients</a></li>
+      <li><a href="/patients/requested"{% if endpoint == 'requested' %} aria-current="page"{% endif %}>My list</a></li>
+      <li><a href="/appointments"{% if endpoint == 'appointments' %} aria-current="page"{% endif %}>Appointments</a></li>
+      <li><a href="/query"{% if endpoint == 'query' %} aria-current="page"{% endif %}>Find patient</a></li>
+      <li><a href="/help"{% if endpoint == 'help' %} aria-current="page"{% endif %}>Help</a></li>
+    </ul>
+  </nav>
+  <div class="account">
+    <a href="/me"{% if endpoint == 'me' %} aria-current="page"{% endif %}>{{ user.username }}</a>
+    <form method="post" action="/logout" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">Log out</button>
+    </form>
+  </div>
+  {% endif %}
+</header>
+<p class="banner" role="note"><span class="badge">Research use only · synthetic data</span> Not for clinical use.</p>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer><p>Clinquiry provider portal. Every patient record you open is recorded in the audit log.</p></footer>
+</body>
+</html>

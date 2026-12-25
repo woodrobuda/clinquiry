@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My appointments{% if day %} on {{ day }}{% endif %}</h1>
+<form method="get" class="filters">
+  <div><label for="date">Date</label><input id="date" name="date" type="date" value="{{ day or '' }}"></div>
+  <button type="submit">Show</button>
+</form>
+{% include "_appointments_table.html" %}
+{% endblock %}

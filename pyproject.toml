@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinquiry"
+version = "0.2.0"
+description = "Clinquiry physician information exchange API and Clinquiry Portal provider portal (research, non-clinical use only)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Roy Woods", email = "Woodrobuda@gmail.com" }]
+classifiers = ["License :: OSI Approved :: Apache Software License", "Programming Language :: Python :: 3"]
+dependencies = ["flask>=3.1,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mcp>=2.3,<3"]
+# Optional read-only AI access layer (MCP server + web chat); see docs/AI_ACCESS.md.
+ai = ["mcp>=2.3,<3"]
+
+[project.scripts]
+clinquiry = "clinquiry.cli:main"
+clinquiry-ai = "clinquiry.ai.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"clinquiry.portal" = ["templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -W error::ResourceWarning"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
